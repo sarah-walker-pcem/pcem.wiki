@@ -26,7 +26,7 @@ cmake -G Ninja -DUSE_NETWORKING=ON -DCMAKE_BUILD_TYPE=Release ..
 ninja
 ```
 
-This will find all the dependencies and link accordingly. If you are not using MSYS's bash prompts, you need to add the compiler bin directory and msys's in the PATH, so wxWidgets can be found. for example:
+This will find all the dependencies and link accordingly. If you are not using MSYS's bash prompts, you need to add the compiler bin directory and msys's in the PATH, so wxWidgets can be found. for example on a GCC 64-bit toolchain:
 ```
 set PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
 ```
