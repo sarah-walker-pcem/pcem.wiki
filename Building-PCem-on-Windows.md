@@ -10,10 +10,8 @@ PCem.
 The command to do this is as follows
 
 ```
-pacman -Sy mingw-w64-{i686,x86_64}-ntldd-git mingw-w64-{i686,x86_64}-toolchain mingw-w64-{i686,x86_64}-SDL2 mingw-w64-{i686,x86_64}-openal mingw-w64-{i686,x86_64}-wxWidgets mingw-w64-{i686,x86_64}-libpcap mingw-w64-{i686,x86_64}-cmake
+pacman -Sy mingw-w64-{i686,x86_64}-ntldd-git mingw-w64-{i686,x86_64}-toolchain mingw-w64-{i686,x86_64}-SDL2 mingw-w64-{i686,x86_64}-openal mingw-w64-{i686,x86_64}-wxWidgets mingw-w64-{i686,x86_64}-libpcap mingw-w64-{i686,x86_64}-cmake mingw-w64-{i686,x86_64}-ninja
 ```
-
-This will install everything you need for both a 32-bit and 64-bit compile.
 
 After this we can check out and build the code.
 
@@ -24,10 +22,13 @@ We use CMake to generate the makefiles for PCem. Here is an example command to b
 
 ```
 mkdir build && cd build
-cmake -G "MSYS Makefiles" -DUSE_NETWORKING=ON -DCMAKE_BUILD_TYPE=Release ..
-make
+cmake -G Ninja -DUSE_NETWORKING=ON -DCMAKE_BUILD_TYPE=Release ..
+ninja
 ```
 
-This will find all the dependencies and link accordingly. I do know if you are building on MSYS its recommended to use "MSYS Makefiles" for the generator, as this will find wxWidgets. For some reason using "MinGW Makefiles" or other ones that use that, it wont find the wxWidgets files. I will find a way to fix this issue, but for now use that cmake generator.
+This will find all the dependencies and link accordingly. If you are not using MSYS's bash prompts, you need to add the compiler bin directory and msys's in the PATH, so wxWidgets can be found. for example:
+```
+set PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
+```
 
 Once the build is complete, the binary is in output/bin/pcem. Any plugins that are not embedded into PCem will be in output/lib/pcem.
