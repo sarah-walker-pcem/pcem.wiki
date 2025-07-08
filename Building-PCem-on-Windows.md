@@ -10,7 +10,7 @@ PCem.
 The command to do this is as follows
 
 ```
-pacman -Sy mingw-w64-{i686,x86_64}-ntldd-git mingw-w64-{i686,x86_64}-toolchain mingw-w64-{i686,x86_64}-SDL2 mingw-w64-{i686,x86_64}-openal mingw-w64-{i686,x86_64}-wxwidgets3.2-msw mingw-w64-x86_64-libpcap mingw-w64-{i686,x86_64}-cmake mingw-w64-{i686,x86_64}-ninja
+pacman -Sy mingw-w64-x86_64-ntldd-git mingw-w64-x86_64-toolchain mingw-w64-x86_64-SDL2 mingw-w64-x86_64-openal mingw-w64-x86_64-wxwidgets3.2-msw mingw-w64-x86_64-libpcap mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja
 ```
 
 After this we can check out and build the code.
