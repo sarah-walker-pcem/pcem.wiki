@@ -1,4 +1,4 @@
-This guide will walk you through setting up a build environment for PCem. PCem uses the MSYS environment and MinGW-w64 for the compiler.
+This guide will walk you through setting up a build environment for PCem. PCem uses the MSYS environment and Clang for the compiler.
 
 You can download MSYS from the following link, [https://www.msys2.org/](https://www.msys2.org/)
 
