@@ -10,7 +10,7 @@ PCem.
 The command to do this is as follows
 
 ```
-pacman -Sy mingw-w64-clang-x86_64-{ntldd-git,toolchain,SDL2,openal,wxwidgets3.2-msw,libpcap,cmake,ninja}
+pacman -Sy mingw-w64-ucrt64-x86_64-{ntldd-git,toolchain,SDL2,openal,wxwidgets3.2-msw,libslirp,libpcap,cmake,ninja}
 ```
 
 After this we can check out and build the code.
@@ -22,13 +22,13 @@ We use CMake to generate the makefiles for PCem. Here is an example command to b
 
 ```
 mkdir build && cd build
-cmake -G Ninja -DUSE_NETWORKING=ON -DCMAKE_BUILD_TYPE=Release ..
+cmake -G Ninja -DCMAKE_BUILD_TYPE=Release ..
 ninja
 ```
 
 This will find all the dependencies and link accordingly. If you are not using MSYS's CLANG64 bash prompts, you need to add the compiler bin directory and msys's in the PATH, so wxWidgets can be found. for example:
 ```
-set PATH=C:\msys64\clang64\bin;C:\msys64\usr\bin;%PATH%
+set PATH=C:\msys64\ucrt64\bin;C:\msys64\usr\bin;%PATH%
 ```
 
 Once the build is complete, the binary is in output/bin/pcem. Any plugins that are not embedded into PCem will be in output/lib/pcem.
